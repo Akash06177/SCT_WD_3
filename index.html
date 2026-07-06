@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic-Tac-Toe</title>
+    <meta name="description" content="Modern neon Tic-Tac-Toe game with player vs player and player vs computer modes" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-1"></div>
+    <div class="background-glow glow-2"></div>
+
+    <main class="app-shell">
+      <section class="screen home-screen" id="homeScreen" aria-labelledby="home-title">
+        <div class="hero-card">
+          <span class="eyebrow">Neon Arcade</span>
+          <h1 id="home-title">Tic-Tac-Toe</h1>
+          <p class="subtitle">Choose your challenge and prove your strategy.</p>
+
+          <div class="mode-buttons" role="group" aria-label="Game mode selection">
+            <button class="mode-btn" data-mode="pvp" type="button">Player vs Player</button>
+            <button class="mode-btn" data-mode="pvc" type="button">Player vs Computer</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen game-screen hidden" id="gameScreen" aria-labelledby="game-title">
+        <div class="game-card">
+          <header class="game-header">
+            <div>
+              <h2 id="game-title">Tic-Tac-Toe</h2>
+              <p class="status-text" id="statusText">Select a mode to begin.</p>
+            </div>
+            <div class="player-badge" id="currentPlayerBadge" aria-live="polite">X</div>
+          </header>
+
+          <div class="control-bar" role="toolbar" aria-label="Game controls">
+            <button id="restartBtn" class="control-btn secondary" type="button">Restart Game</button>
+            <button id="newGameBtn" class="control-btn primary" type="button">New Game</button>
+            <button id="backBtn" class="control-btn muted" type="button">Back to Menu</button>
+          </div>
+
+          <section class="scoreboard" aria-label="Scoreboard">
+            <article class="score-card">
+              <span class="score-label">Player X</span>
+              <span id="scoreX" class="score-value">0</span>
+            </article>
+            <article class="score-card">
+              <span class="score-label">Player O</span>
+              <span id="scoreO" class="score-value">0</span>
+            </article>
+            <article class="score-card">
+              <span class="score-label">Computer</span>
+              <span id="scoreComputer" class="score-value">0</span>
+            </article>
+            <article class="score-card">
+              <span class="score-label">Draws</span>
+              <span id="scoreDraws" class="score-value">0</span>
+            </article>
+          </section>
+
+          <div class="board-wrapper">
+            <div id="board" class="board" role="grid" aria-label="Tic-Tac-Toe board"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
